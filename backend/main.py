@@ -11,7 +11,7 @@ FRONT=ROOT.parent/"frontend"
 KEY=os.getenv("OTCFEED_API_KEY","").strip()
 BASE="https://otcfeed.com"
 MAX_PAIRS=5
-MIN_REFRESH_SECONDS=1800  # conserve Free-tier daily request quota
+MIN_REFRESH_SECONDS=86400  # one provider refresh per UTC day to stay within Free-tier limits
 app=FastAPI(title="RJ SH Quantum Signals",version="3.0")
 app.add_middleware(CORSMiddleware,allow_origins=["*"],allow_methods=["*"],allow_headers=["*"])
 if FRONT.exists(): app.mount("/static",StaticFiles(directory=str(FRONT)),name="static")
